@@ -2922,16 +2922,16 @@ try { Object.assign(gBest, JSON.parse(localStorage.getItem(GKEY) || "{}")); } ca
 const CASINO = new Set(["slots", "roulette", "bj", "bottle", "guess", "coin", "dice", "mines", "wheel", "plane", "plinko"]); let gChips = false;
 let gSolo = false;
 let gamesOpen = false, gCleanup = null, gRestart = null;
-// Секретный код kabildjon переключает «режим удачи»: шансы на выигрыш во всех играх казино становятся очень высокими
-const LUCKY_KEY = "album_lucky_v1", LUCKY_CODE = "kabildjon";
-// kabildjon — очень высокие шансы, kochbro — максимально низкие, galda — возврат к обычным (сливным) шансам
+// Секретные коды режимов казино: galda — повышенные шансы на выигрыш,
+// cabildjon — режим с очень низкими шансами, kochbro — обычные шансы.
+const LUCKY_KEY = "album_lucky_v2", LUCKY_CODE = "galda";
 let gLucky = false, gCursed = false;
 try { const m = localStorage.getItem(LUCKY_KEY); gLucky = m === "1"; gCursed = m === "2"; } catch(e) {}
 function applyLuckyCode(v) {
   const c = String(v).trim().toLowerCase();
   if (c === LUCKY_CODE) { gLucky = true; gCursed = false; }
-  else if (c === "kochbro") { gLucky = false; gCursed = true; }
-  else if (c === "galda") { gLucky = false; gCursed = false; }
+  else if (c === "cabildjon") { gLucky = false; gCursed = true; }
+  else if (c === "kochbro") { gLucky = false; gCursed = false; }
   else return false;
   try { localStorage.setItem(LUCKY_KEY, gLucky ? "1" : gCursed ? "2" : "0"); } catch(e) {}
   return true;
