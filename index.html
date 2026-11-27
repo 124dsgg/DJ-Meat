@@ -3057,7 +3057,7 @@ bestLabel = function () {
 function mkBets(root, st) {
   root.className = "cz-row";
   const regularBets = [10, 50, 100, 250];
-  const richBets = [500, 1000, 2500, 5000, 10000];
+  const richBets = [500, 1000, 2500, 5000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000];
   const bets = gRichMode ? regularBets.concat(richBets) : regularBets;
   if (!bets.includes(st.bet)) st.bet = gRichMode ? 500 : 250;
   root.innerHTML = bets.map(b => '<button class="bet" data-b="' + b + '">' + b.toLocaleString("ru-RU") + "</button>").join("");
